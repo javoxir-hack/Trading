@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trading platformasi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="loader"><div class="ld">
+<svg viewBox="0 0 200 60"><path d="M5 50 L35 30 L60 40 L95 12 L125 28 L160 8 L195 22"/></svg>
+<div class="bar"><i id="barfill"></i></div><div id="pct">0%</div></div></div>
+
+<nav id="nav"><div class="wrap nv">
+<a href="#" class="logo"><b>T</b>Trading</a>
+<div class="links" id="links"><a href="#bozor">Bozor</a><a href="#kalkulyator">Kalkulyator</a><a href="#oyin">Demo o'yin</a><a href="#afzallik">Afzalliklar</a><a href="#boshlash">Boshlash</a></div>
+<button class="btn open-reg" id="navReg" type="button">Hisob ochish</button>
+<button class="burger" id="burger" aria-label="Menyu">☰</button>
+</div>
+<div class="pmenu" id="pMenu" aria-hidden="true">
+<div class="phead"><div class="pav" id="pAv">T</div><div class="pinfo"><b id="pName">—</b><small id="pMail">—</small></div></div>
+<div class="row"><span>Balans</span><b id="pBal">$0.00</b></div>
+<button type="button" class="btn g" id="pOut">Profildan chiqish</button>
+</div>
+</nav>
+
+<header class="hero hero-wait"><div class="wrap hg">
+<div>
+<h1>Bozor harakatini <span>real vaqtda</span> kuzating</h1>
+<p>Kripto, valyuta, oltin va aksiyalar narxlari bir joyda. Foyda va zararni savdo ochishdan oldin hisoblab oling.</p>
+<div class="cta"><button class="btn open-reg" type="button">Savdoni boshlash</button><a href="#kalkulyator" class="btn g">Hisoblab ko'rish</a></div>
+</div>
+<div class="live">
+<div class="lh"><div><small id="hName">Bitcoin · BTC/USD</small><div class="big" id="hPrice">—</div></div><span class="chg up" id="hChg">+0.00%</span></div>
+<canvas id="chart"></canvas>
+<div class="tf" id="tf"><button data-n="40">1S</button><button data-n="80" class="on">1K</button><button data-n="140">1H</button><button data-n="220">1O</button></div>
+</div></div></header>
+
+<div class="tick"><div id="tk"></div></div>
+
+<section><div class="wrap stats rv">
+<div class="st"><h3 data-c="2400000">0</h3><p>faol foydalanuvchi</p></div>
+<div class="st"><h3 data-c="180">0</h3><p>savdo qilinadigan aktiv</p></div>
+<div class="st"><h3 data-c="45">0</h3><p>ms ichida buyurtma bajarilishi</p></div>
+<div class="st"><h3 data-c="24">0</h3><p>soat qo'llab-quvvatlash</p></div>
+</div></section>
+
+<section id="bozor"><div class="wrap rv">
+<h2>Jonli bozor</h2><p class="sub">Qatorni bossangiz, tepadagi grafik shu aktivga o'tadi. Narxlar har soniyada yangilanadi.</p>
+<div class="tw"><table><thead><tr><th>Aktiv</th><th>Narx</th><th>24s o'zgarish</th><th>Hajm</th></tr></thead><tbody id="mk"></tbody></table></div>
+</div></section>
+
+<section id="kalkulyator"><div class="wrap rv">
+<h2>Foyda va zarar kalkulyatori</h2><p class="sub">Kirish va chiqish narxini kiriting. Dastak (leverage) va komissiya hisobga olinadi.</p>
+<div class="calc">
+<div class="pane">
+<label>Yo'nalish</label><div class="seg"><button class="on l" id="bL">Long (o'sishga)</button><button class="s" id="bS">Short (tushishga)</button></div>
+<label for="inv">Sarmoya (USD)</label><input id="inv" type="number" value="1000" min="1">
+<label for="en">Kirish narxi</label><input id="en" type="number" value="65000" step="any">
+<label for="ex">Chiqish narxi</label><input id="ex" type="number" value="68000" step="any">
+<label for="lv">Dastak: <b id="lvv">5x</b></label><input id="lv" type="range" min="1" max="50" value="5">
+<label for="fee">Komissiya (%)</label><input id="fee" type="number" value="0.1" step="0.01" min="0">
+</div>
+<div class="pane res">
+<span class="note">Taxminiy natija</span>
+<div class="pnl" id="pnl">$0</div>
+<div class="row"><span>Rentabellik (ROI)</span><b id="roi">0%</b></div>
+<div class="row"><span>Pozitsiya hajmi</span><b id="pos">$0</b></div>
+<div class="row"><span>Komissiya</span><b id="fe">$0</b></div>
+<div class="row"><span>Likvidatsiya narxi</span><b id="liq">—</b></div>
+<div class="row"><span>Yakuniy balans</span><b id="tot">$0</b></div>
+<p class="note">Bu faqat hisob-kitob uchun. Haqiqiy savdoda natija farq qilishi mumkin, sarmoyani yo'qotish xavfi bor.</p>
+</div></div></div></section>
+
+<section id="oyin"><div class="wrap rv">
+<h2>Demo savdo o'yini</h2><p class="sub">Narx belgilangan vaqtda yuqoriga yoki pastga ketishini topib tiking. Pul virtual, haqiqiy mablag' yo'qotilmaydi.</p>
+<div class="game">
+<div class="pane">
+<div class="gb"><span>Balans</span><b id="gBal">$10,000.00</b></div>
+<label for="gAsset">Aktiv</label><select id="gAsset"></select>
+<label for="gBet">Tikish summasi (USD)</label><input id="gBet" type="number" value="100" min="1">
+<label for="gTime">Vaqt</label>
+<select id="gTime"><option value="5">5 soniya</option><option value="10">10 soniya</option><option value="30">30 soniya</option></select>
+<div class="seg gseg"><button type="button" class="l" id="gUp">▲ Yuqoriga</button><button type="button" class="s" id="gDown">▼ Pastga</button></div>
+<p class="note" style="margin-top:14px">To'g'ri topsangiz tikilgan summaning 85% ini yutasiz.</p>
+</div>
+<div class="pane" id="gPane">
+<div class="gprice" id="gPrice">—</div>
+<div class="gstatus" id="gStatus">Yo'nalishni tanlang.</div>
+<div class="gbar"><i id="gBarFill"></i></div>
+<button type="button" class="btn hide" id="gReset">Balansni qayta boshlash</button>
+<ul class="glog" id="gLog"></ul>
+</div>
+<div class="lock" id="gLock"><div><h3>O'yin yopiq</h3><p>Boshlash uchun avval hisob oching.</p><button type="button" class="btn open-reg">Hisob ochish</button></div></div>
+</div></div></section>
+
+<section id="afzallik"><div class="wrap rv">
+<h2>Nega aynan Tulpor</h2><p class="sub">Savdogar uchun muhim narsalar — tez, tushunarli va xavfsiz.</p>
+<div class="fg">
+<div class="ft"><div class="ic">⚡</div><h3>Tezkor bajarilish</h3><p>Buyurtmalar millisekundlarda bajariladi, narx siljishi minimal.</p></div>
+<div class="ft"><div class="ic">🔒</div><h3>Xavfsizlik</h3><p>Ikki bosqichli tasdiqlash va sovuq hamyonda saqlash.</p></div>
+<div class="ft"><div class="ic">📊</div><h3>Chuqur tahlil</h3><p>Indikatorlar, grafiklar va xabarnomalar bitta oynada.</p></div>
+<div class="ft"><div class="ic">📱</div><h3>Har qanday qurilmada</h3><p>Telefon, planshet va kompyuterda bir xil qulay ishlaydi.</p></div>
+<div class="ft"><div class="ic">🎓</div><h3>Demo hisob</h3><p>Pulsiz mashq qiling, tayyor bo'lgach haqiqiy savdoga o'ting.</p></div>
+<div class="ft"><div class="ic">💬</div><h3>Doimiy yordam</h3><p>Savolingizga kechayu kunduz javob beramiz.</p></div>
+</div></div></section>
+
+<section id="boshlash"><div class="wrap rv"><div class="fin">
+<h2>Birinchi qadamni bugun qo'ying</h2><p>Ro'yxatdan o'tish bir daqiqa oladi. Demo hisobga virtual $10 000 beriladi.</p>
+<button class="btn open-reg" type="button">Bepul hisob ochish</button></div></div></section>
+
+<footer><div class="wrap fr"><span>© 2026 Tulpor. Barcha huquqlar himoyalangan.</span><span>Savdo yuqori xavf bilan bog'liq. Faqat yo'qotishga tayyor mablag' bilan savdo qiling.</span></div></footer>
+
+<div class="modal" id="modal" aria-hidden="true">
+<div class="mbox" role="dialog" aria-modal="true" aria-labelledby="mt">
+<button type="button" class="mx" id="mClose" aria-label="Yopish">✕</button>
+<h2 id="mt">Hisob ochish</h2>
+<p class="sub">Ma'lumotlaringizni kiriting. Demo hisobga virtual $10 000 beriladi.</p>
+<form id="regForm" novalidate>
+<label for="rName">Ism</label><input id="rName" type="text" placeholder="Masalan: Aziz" autocomplete="given-name">
+<label for="rAge">Yosh</label><input id="rAge" type="number" placeholder="10 dan 70 gacha" inputmode="numeric">
+<label for="rEmail">Email</label><input id="rEmail" type="email" placeholder="ism@gmail.com" autocomplete="email">
+<label for="rPhone">Telefon raqam</label><input id="rPhone" type="tel" placeholder="+998 90 123 45 67" autocomplete="tel">
+<button class="btn" type="submit" style="width:100%;margin-top:24px">Ro'yxatdan o'tish</button>
+</form>
+</div></div>
+
+<script src="script.js"></script>
+</body>
+</html>
